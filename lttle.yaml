@@ -1,0 +1,22 @@
+app:
+  name: "streamlit-demo"
+  build: 
+    options:
+      name: "streamlit-demo"
+      start:
+        cmd: "streamlit run app.py"
+  mode:
+    flash:
+      strategy:
+        listen-on-port: 8501
+      timeout: 5
+  restart-policy: never
+  resources:
+    cpu: 1
+    memory: 512
+  expose:
+    public:
+      port: 8501
+      external:
+        protocol: "https"
+  
